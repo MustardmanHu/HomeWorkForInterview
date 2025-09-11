@@ -1,6 +1,7 @@
 ﻿using Dapper;
 using HomeworkForInterview.Repository.Models;
 using Microsoft.Data.SqlClient;
+using Microsoft.Extensions.Options;
 
 namespace HomeworkForInterview.Repository.Repository
 {
@@ -11,6 +12,11 @@ namespace HomeworkForInterview.Repository.Repository
     }
     public class EmployeeRepository : IEmployeeRepository
     {
+        private readonly DBList _DBList;
+        public EmployeeRepository(IOptions<DBList> DBList)
+        {
+            _DBList = DBList.Value;
+        }
         /// <summary>
         /// 取得Employee搜尋結果
         /// </summary>
@@ -23,14 +29,14 @@ namespace HomeworkForInterview.Repository.Repository
         /// <returns></returns>
         public async Task<IEnumerable<SearchEmployeeModel>> SearchData(string name, int employeeID, string city, string country, int pageIndex, int pageSize)
         {
-            var sql = @"SELECT * FROM Employee WHERE 
+            var sql = @"SELECT * FROM Employees WHERE 
             1=1
             ";
             var sqlParam = new DynamicParameters();
             if (!string.IsNullOrEmpty(name))
             {
-                sqlParam.Add("@name", name);
-                sql += "AND Name = @name ";
+                sqlParam.Add("@name", "%" + name + "%");
+                sql += "AND FirstName+' '+LastName like @name ";
             }
             if (!string.IsNullOrEmpty(city))
             {
@@ -47,11 +53,11 @@ namespace HomeworkForInterview.Repository.Repository
                 sqlParam.Add("@employeeID", employeeID);
                 sql += "AND EmployeeID = @employeeID ";
             }
-            sql += "ORDER BY EmployeeID DESC";
+            sql += "ORDER BY EmployeeID";
             sql += $@" OFFSET {pageSize * (pageIndex - 1)} ROWS FETCH NEXT {pageSize} ROWS ONLY";
             try
             {
-                using (var conn = new SqlConnection())
+                using (var conn = new SqlConnection(_DBList.DefaultConnection))
                 {
                     var result = await conn.QueryAsync<SearchEmployeeModel>(sql, sqlParam);
                     return result;
@@ -73,12 +79,12 @@ namespace HomeworkForInterview.Repository.Repository
         /// <returns></returns>
         public async Task<int> CountData(string name, int employeeID, string city, string country)
         {
-            var sql = @"SELECT COUNT(*) FROM Employee";
+            var sql = @"SELECT COUNT(EmployeeID) FROM Employees where 1=1 ";
             var sqlParam = new DynamicParameters();
             if (!string.IsNullOrEmpty(name))
             {
-                sqlParam.Add("@name", name);
-                sql += "AND Name = @name ";
+                sqlParam.Add("@name", "%" + name + "%");
+                sql += "AND FirstName+LastName like @name ";
             }
             if (!string.IsNullOrEmpty(city))
             {
@@ -95,10 +101,10 @@ namespace HomeworkForInterview.Repository.Repository
                 sqlParam.Add("@employeeID", employeeID);
                 sql += "AND EmployeeID = @employeeID ";
             }
-            sql += "ORDER BY EmployeeID DESC";
+
             try
             {
-                using (var conn = new SqlConnection())
+                using (var conn = new SqlConnection(_DBList.DefaultConnection))
                 {
                     var result = await conn.QueryFirstOrDefaultAsync<int>(sql, sqlParam);
                     return result;

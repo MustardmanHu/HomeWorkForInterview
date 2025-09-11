@@ -21,10 +21,12 @@ namespace HomeworkForInterview.Web.Service.Service
                 return result;
             }
             //填入查詢參數
-            result.City = string.IsNullOrEmpty(model.City) ? String.Empty : model.City;
-            result.Country = string.IsNullOrEmpty(model.Country) ? String.Empty : model.Country;
-            result.Name = string.IsNullOrEmpty(model.Name) ? String.Empty : model.Name;
+            result.City = string.IsNullOrEmpty(model.City) ? String.Empty : model.City.Trim();
+            result.Country = string.IsNullOrEmpty(model.Country) ? String.Empty : model.Country.Trim();
+            result.Name = string.IsNullOrEmpty(model.Name) ? String.Empty : model.Name.Trim();
             result.EmployeeID = model.EmployeeID == 0 ? 0 : model.EmployeeID;
+            result.PageSize = model.PageSize == 0 ? 0 : model.PageSize;
+            result.PageIndex = model.PageIndex == 0 ? 0 : model.PageIndex;
 
             //2.參數檢核，並為資料筆數加上預設值(第一頁10筆)
             if (model.PageIndex <= 0)
@@ -45,6 +47,9 @@ namespace HomeworkForInterview.Web.Service.Service
             //5.組合結果
             if (datas != null)
             {
+                //如果查詢筆數大於總筆數則調整為總筆數，避免顯示異常
+                if (result.PageSize > total)
+                    result.PageSize = total;
                 result.Data = datas;
                 result.Total = total;
             }

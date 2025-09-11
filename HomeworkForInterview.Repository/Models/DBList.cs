@@ -1,6 +1,7 @@
 namespace HomeworkForInterview.Repository.Models
-    public class DBList
 {
-    public string DefaultConnection { get; set; } = string.Empty;
-}
+    public class DBList
+    {
+        public string DefaultConnection { get; set; } = string.Empty;
+    }
 }
