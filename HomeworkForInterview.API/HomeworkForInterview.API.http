@@ -1,0 +1,6 @@
+@HomeworkForInterview.API_HostAddress = http://localhost:5179
+
+GET {{HomeworkForInterview.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
