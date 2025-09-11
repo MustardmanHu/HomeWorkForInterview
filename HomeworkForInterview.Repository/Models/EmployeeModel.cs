@@ -1,6 +1,6 @@
 ﻿namespace HomeworkForInterview.Repository.Models
 {
-    public class SearchEmployeeModel
+    public class EmployeeModel
     {
         #region 原生資料表欄位
         public int EmployeeId { get; set; }

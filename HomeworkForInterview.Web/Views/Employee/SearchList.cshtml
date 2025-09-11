@@ -8,8 +8,11 @@
     <div class="row">
         <div class="col-12">
             <div class="card">
-                <div class="card-header">
+                <div class="card-header d-flex justify-content-between align-items-center">
                     <h3 class="card-title">員工查詢</h3>
+                    <button type="button" class="btn btn-success" onclick="showCreateModal()">
+                        <i class="fas fa-plus"></i> 新增員工
+                    </button>
                 </div>
                 <div class="card-body">
                     <!-- 查詢表單 -->
@@ -177,6 +180,121 @@
     </div>
 </div>
 
+<!-- 新增員工 Modal -->
+<div class="modal fade" id="createEmployeeModal" tabindex="-1" role="dialog" aria-labelledby="createEmployeeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="createEmployeeModalLabel">新增員工</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="createEmployeeForm">
+                <div class="modal-body">
+                    <div class="row">
+                        <!-- 基本資訊 -->
+                        <div class="col-md-6">
+                            <h6 class="text-primary mb-3">基本資訊</h6>
+                            
+                            <div class="form-group mb-3">
+                                <label for="createLastName" class="form-label">姓氏 <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="createLastName" name="LastName" required>
+                            </div>
+                            
+                            <div class="form-group mb-3">
+                                <label for="createFirstName" class="form-label">名字 <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="createFirstName" name="FirstName" required>
+                            </div>
+                            
+                            <div class="form-group mb-3">
+                                <label for="createTitle" class="form-label">職稱</label>
+                                <input type="text" class="form-control" id="createTitle" name="Title">
+                            </div>
+                            
+                            <div class="form-group mb-3">
+                                <label for="createTitleOfCourtesy" class="form-label">稱謂</label>
+                                <input type="text" class="form-control" id="createTitleOfCourtesy" name="TitleOfCourtesy">
+                            </div>
+                            
+                            <div class="form-group mb-3">
+                                <label for="createBirthDate" class="form-label">出生日期</label>
+                                <input type="date" class="form-control" id="createBirthDate" name="BirthDate">
+                            </div>
+                            
+                            <div class="form-group mb-3">
+                                <label for="createHireDate" class="form-label">到職日期</label>
+                                <input type="date" class="form-control" id="createHireDate" name="HireDate">
+                            </div>
+                        </div>
+                        
+                        <!-- 聯絡資訊 -->
+                        <div class="col-md-6">
+                            <h6 class="text-primary mb-3">聯絡資訊</h6>
+                            
+                            <div class="form-group mb-3">
+                                <label for="createAddress" class="form-label">地址</label>
+                                <textarea class="form-control" id="createAddress" name="Address" rows="3"></textarea>
+                            </div>
+                            
+                            <div class="form-group mb-3">
+                                <label for="createCity" class="form-label">城市</label>
+                                <input type="text" class="form-control" id="createCity" name="City">
+                            </div>
+                            
+                            <div class="form-group mb-3">
+                                <label for="createRegion" class="form-label">地區</label>
+                                <input type="text" class="form-control" id="createRegion" name="Region">
+                            </div>
+                            
+                            <div class="form-group mb-3">
+                                <label for="createPostalCode" class="form-label">郵遞區號</label>
+                                <input type="text" class="form-control" id="createPostalCode" name="PostalCode">
+                            </div>
+                            
+                            <div class="form-group mb-3">
+                                <label for="createCountry" class="form-label">國家</label>
+                                <input type="text" class="form-control" id="createCountry" name="Country">
+                            </div>
+                            
+                            <div class="form-group mb-3">
+                                <label for="createHomePhone" class="form-label">住家電話</label>
+                                <input type="text" class="form-control" id="createHomePhone" name="HomePhone">
+                            </div>
+                            
+                            <div class="form-group mb-3">
+                                <label for="createExtension" class="form-label">分機</label>
+                                <input type="text" class="form-control" id="createExtension" name="Extension">
+                            </div>
+                            
+                            <div class="form-group mb-3">
+                                <label for="createReportsTo" class="form-label">直屬主管ID</label>
+                                <input type="number" class="form-control" id="createReportsTo" name="ReportsTo">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 備註 -->
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="form-group mb-3">
+                                <label for="createNotes" class="form-label">備註</label>
+                                <textarea class="form-control" id="createNotes" name="Notes" rows="3"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">取消</button>
+                    <button type="submit" class="btn btn-primary" id="createBtn">
+                        <i class="fas fa-save"></i> 新增
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
 @section Scripts {
     <script>
         // 分頁功能
@@ -186,30 +304,112 @@
         }
 
         // 每頁筆數變更時重新查詢
+        // 當使用者改變每頁顯示筆數時，自動重新執行搜尋
         document.getElementById('PageSize').addEventListener('change', function() {
-            //如果輸入的筆數大於總筆數，則使用者輸入的比數等於總筆數
-            if (this.value > @Model.Total) {
-                this.value = @Model.Total;
+            // 資料驗證：確保輸入的筆數不超過總筆數
+            // 如果使用者輸入的筆數大於總筆數，則自動調整為總筆數
+            // 使用 null 合併運算子 (??) 和可選運算子 (?.) 來避免 null 參考例外
+            // TODO: 測試發現此處可能發生 null 參考錯誤，需要檢查 Model 是否為 null
+            if (this.value > @(Model?.Total ?? 0)) {
+                this.value = @(Model?.Total ?? 0);
             }
+            
+            // 資料驗證：確保每頁筆數至少為 1
+            // 如果使用者輸入的筆數小於 1，則設定為 1
             if(this.value<1){
                 this.value = 1;
             }
+            
+            // 重置頁面索引為第一頁
+            // 當每頁筆數改變時，通常會回到第一頁顯示
             document.getElementById('PageIndex').value = 1;
+            
+            // 自動提交表單以重新查詢資料
             document.getElementById('searchForm').submit();
         });
 
-        // 編輯員工
+        // 編輯員工功能
+        // 當使用者點擊編輯按鈕時，導向到員工編輯頁面
         function editEmployee(employeeId) {
-            // TODO: 實作編輯功能
-            alert('編輯員工 ID: ' + employeeId);
+            // 使用 Razor 語法產生正確的 URL，並傳遞員工編號參數
+            window.location.href = '@Url.Action("EditableDetail", "Employee")' + '?employeeId=' + employeeId;
         }
 
-        // 刪除員工
+        // 刪除員工功能
+        // 當使用者點擊刪除按鈕時，執行刪除操作
         function deleteEmployee(employeeId) {
+            // 顯示確認對話框，確保使用者真的想要刪除
             if (confirm('確定要刪除這位員工嗎？')) {
-                // TODO: 實作刪除功能
-                alert('刪除員工 ID: ' + employeeId);
+                // 使用 AJAX 非同步呼叫後端刪除 API
+                $.ajax({
+                    url: '@Url.Action("Delete", "Employee")', // 刪除 API 的 URL
+                    type: 'POST', // 使用 POST 方法
+                    data: { employeeId: employeeId }, // 傳遞員工編號參數
+                    success: function(response) {
+                        // 處理刪除成功的回應
+                        if (response) {
+                            alert('刪除成功！');
+                            // 重新載入頁面以顯示最新的資料
+                            location.reload();
+                        } else {
+                            alert('刪除失敗，請稍後再試。');
+                        }
+                    },
+                    error: function() {
+                        // 處理 AJAX 請求失敗的情況
+                        alert('發生錯誤，請稍後再試。');
+                    }
+                });
             }
         }
+
+        // 顯示新增員工 Modal 對話框
+        // 當使用者點擊「新增員工」按鈕時，顯示新增表單的彈出視窗
+        function showCreateModal() {
+            // 使用 Bootstrap Modal 的 show 方法來顯示對話框
+            $('#createEmployeeModal').modal('show');
+        }
+
+        // 新增員工表單提交處理
+        // 當頁面載入完成後，綁定表單提交事件
+        $(document).ready(function() {
+            // 綁定新增員工表單的提交事件
+            $('#createEmployeeForm').on('submit', function(e) {
+                // 阻止表單的預設提交行為，改為使用 AJAX 處理
+                e.preventDefault();
+                
+                // 顯示載入狀態：禁用按鈕並顯示載入動畫
+                $('#createBtn').prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i> 新增中...');
+                
+                // 使用 AJAX 非同步提交表單資料
+                $.ajax({
+                    url: '@Url.Action("Create", "Employee")', // 新增 API 的 URL
+                    type: 'POST', // 使用 POST 方法
+                    data: $(this).serialize(), // 序列化表單資料
+                    success: function(response) {
+                        // 處理新增成功的回應
+                        if (response) {
+                            alert('新增成功！');
+                            // 隱藏 Modal 對話框
+                            $('#createEmployeeModal').modal('hide');
+                            // 清空表單內容，準備下次使用
+                            $('#createEmployeeForm')[0].reset();
+                            // 重新載入頁面以顯示新增的資料
+                            location.reload();
+                        } else {
+                            alert('新增失敗，請稍後再試。');
+                        }
+                    },
+                    error: function() {
+                        // 處理 AJAX 請求失敗的情況
+                        alert('發生錯誤，請稍後再試。');
+                    },
+                    complete: function() {
+                        // 無論成功或失敗，都恢復按鈕的原始狀態
+                        $('#createBtn').prop('disabled', false).html('<i class="fas fa-save"></i> 新增');
+                    }
+                });
+            });
+        });
     </script>
 }

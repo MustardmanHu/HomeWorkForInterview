@@ -1,0 +1,177 @@
+﻿@using HomeworkForInterview.Repository.Models
+@model EmployeeModel
+
+@{
+    ViewData["Title"] = "員工明細編輯";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">員工明細編輯</h3>
+                </div>
+                <div class="card-body">
+                    <form id="employeeForm" method="post" action="@Url.Action("Edit", "Employee")">
+                        @Html.HiddenFor(m => m.EmployeeId)
+                        
+                        <div class="row">
+                            <!-- 基本資訊 -->
+                            <div class="col-md-6">
+                                <h5 class="text-primary mb-3">基本資訊</h5>
+                                
+                                <div class="form-group mb-3">
+                                    <label for="EmployeeId" class="form-label">員工編號</label>
+                                    <input type="text" class="form-control" id="EmployeeId" value="@Model.EmployeeId" readonly>
+                                </div>
+                                
+                                <div class="form-group mb-3">
+                                    <label for="LastName" class="form-label">姓氏 <span class="text-danger">*</span></label>
+                                    @Html.TextBoxFor(m => m.LastName, new { @class = "form-control", @required = "required" })
+                                    @Html.ValidationMessageFor(m => m.LastName, "", new { @class = "text-danger" })
+                                </div>
+                                
+                                <div class="form-group mb-3">
+                                    <label for="FirstName" class="form-label">名字 <span class="text-danger">*</span></label>
+                                    @Html.TextBoxFor(m => m.FirstName, new { @class = "form-control", @required = "required" })
+                                    @Html.ValidationMessageFor(m => m.FirstName, "", new { @class = "text-danger" })
+                                </div>
+                                
+                                <div class="form-group mb-3">
+                                    <label for="Title" class="form-label">職稱</label>
+                                    @Html.TextBoxFor(m => m.Title, new { @class = "form-control" })
+                                </div>
+                                
+                                <div class="form-group mb-3">
+                                    <label for="TitleOfCourtesy" class="form-label">稱謂</label>
+                                    @Html.TextBoxFor(m => m.TitleOfCourtesy, new { @class = "form-control" })
+                                </div>
+                                
+                                <div class="form-group mb-3">
+                                    <label for="BirthDate" class="form-label">出生日期</label>
+                                    @Html.TextBoxFor(m => m.BirthDate, "{0:yyyy-MM-dd}", new { @class = "form-control", @type = "date" })
+                                </div>
+                                
+                                <div class="form-group mb-3">
+                                    <label for="HireDate" class="form-label">到職日期</label>
+                                    @Html.TextBoxFor(m => m.HireDate, "{0:yyyy-MM-dd}", new { @class = "form-control", @type = "date" })
+                                </div>
+                            </div>
+                            
+                            <!-- 聯絡資訊 -->
+                            <div class="col-md-6">
+                                <h5 class="text-primary mb-3">聯絡資訊</h5>
+                                
+                                <div class="form-group mb-3">
+                                    <label for="Address" class="form-label">地址</label>
+                                    @Html.TextAreaFor(m => m.Address, new { @class = "form-control", @rows = "3" })
+                                </div>
+                                
+                                <div class="form-group mb-3">
+                                    <label for="City" class="form-label">城市</label>
+                                    @Html.TextBoxFor(m => m.City, new { @class = "form-control" })
+                                </div>
+                                
+                                <div class="form-group mb-3">
+                                    <label for="Region" class="form-label">地區</label>
+                                    @Html.TextBoxFor(m => m.Region, new { @class = "form-control" })
+                                </div>
+                                
+                                <div class="form-group mb-3">
+                                    <label for="PostalCode" class="form-label">郵遞區號</label>
+                                    @Html.TextBoxFor(m => m.PostalCode, new { @class = "form-control" })
+                                </div>
+                                
+                                <div class="form-group mb-3">
+                                    <label for="Country" class="form-label">國家</label>
+                                    @Html.TextBoxFor(m => m.Country, new { @class = "form-control" })
+                                </div>
+                                
+                                <div class="form-group mb-3">
+                                    <label for="HomePhone" class="form-label">住家電話</label>
+                                    @Html.TextBoxFor(m => m.HomePhone, new { @class = "form-control" })
+                                </div>
+                                
+                                <div class="form-group mb-3">
+                                    <label for="Extension" class="form-label">分機</label>
+                                    @Html.TextBoxFor(m => m.Extension, new { @class = "form-control" })
+                                </div>
+                                
+                                <div class="form-group mb-3">
+                                    <label for="ReportsTo" class="form-label">直屬主管ID</label>
+                                    @Html.TextBoxFor(m => m.ReportsTo, new { @class = "form-control", @type = "number" })
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 備註 -->
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="form-group mb-3">
+                                    <label for="Notes" class="form-label">備註</label>
+                                    @Html.TextAreaFor(m => m.Notes, new { @class = "form-control", @rows = "4" })
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 按鈕區域 -->
+                        <div class="row">
+                            <div class="col-12">
+                                <hr>
+                                <div class="d-flex justify-content-between">
+                                    <button type="button" class="btn btn-secondary" onclick="goBack()">
+                                        <i class="fas fa-arrow-left"></i> 返回
+                                    </button>
+                                    <button type="submit" class="btn btn-primary" id="saveBtn">
+                                        <i class="fas fa-save"></i> 儲存
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // 返回按鈕功能
+        function goBack() {
+            window.location.href = '@Url.Action("SearchList", "Employee")';
+        }
+        
+        // 表單提交處理
+        $(document).ready(function() {
+            $('#employeeForm').on('submit', function(e) {
+                e.preventDefault();
+                
+                // 顯示載入狀態
+                $('#saveBtn').prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i> 儲存中...');
+                
+                $.ajax({
+                    url: '@Url.Action("Edit", "Employee")',
+                    type: 'POST',
+                    data: $(this).serialize(),
+                    success: function(response) {
+                        if (response) {
+                            alert('儲存成功！');
+                            goBack();
+                        } else {
+                            alert('儲存失敗，請稍後再試。');
+                        }
+                    },
+                    error: function() {
+                        alert('發生錯誤，請稍後再試。');
+                    },
+                    complete: function() {
+                        // 恢復按鈕狀態
+                        $('#saveBtn').prop('disabled', false).html('<i class="fas fa-save"></i> 儲存');
+                    }
+                });
+            });
+        });
+    </script>
+}
