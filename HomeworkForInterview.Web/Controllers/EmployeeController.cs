@@ -1,15 +1,24 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using HomeworkForInterview.Web.Service.Service;
+using HomeworkForInterview.Web.ViewModels;
+using Microsoft.AspNetCore.Mvc;
 
 namespace HomeworkForInterview.Web.Controllers
 {
-    public class EmployeeController : Controller
+    public class EmployeeController(IEmployeeService employeeService) : Controller
     {
+        private readonly IEmployeeService _employeeService = employeeService;
+
         /// <summary>
         /// 搜尋列表
         /// </summary>
         /// <returns></returns>
-        public IActionResult SearchList()
+        public async Task<IActionResult> SearchList(SearchEmployeeViewModel_param model)
         {
+            if (model != null)
+            {
+                SearchEmployeeViewModel_result result = await _employeeService.SearchData(model);
+                return View(result);
+            }
             return View();
         }
         /// <summary>
